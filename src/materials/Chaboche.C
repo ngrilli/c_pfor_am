@@ -312,7 +312,6 @@ Chaboche::elastoPlasticTangentModuli(const Real eqvpstrain,
 {
   RankFourTensor tan_mod;
   RankFourTensor I4(RankFourTensor::initIdentityFour); // I tensor product I
-  //RankFourTensor I4dev(RankFourTensor::initIdentityDeviatoric); // deviatoric 4th order identity
   RankFourTensor I4dev(RankFourTensor::initIdentitySymmetricFour);
   RankFourTensor n_outer_n; // tensor product of n with itself
 
