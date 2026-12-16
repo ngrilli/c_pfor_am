@@ -287,7 +287,7 @@ KocksMeckingIsotropic::returnMap(const Real eqvpstrain_old,
     // update iteration counter
     i++;
   }
-  while (residual > _tolerance);
+  while (std::abs(residual) > _tolerance);
 
   // Update plastic strain, isotropic hardening and back stress
   delta_eps_p = std::abs(delta_gamma);
@@ -334,12 +334,12 @@ void
 KocksMeckingIsotropic::updateBackstress(const Real delta_gamma,
                                         const RankTwoTensor n)
 {
-  // Same as Chaboche - two-component backstress evolution
-  _backstress1[_qp] += (2.0/3.0) * _C1[_qp] * delta_gamma * n;
-  _backstress1[_qp] -= _gamma1[_qp] * delta_gamma * _backstress1[_qp];
-
-  _backstress2[_qp] += (2.0/3.0) * _C2[_qp] * delta_gamma * n;
-  _backstress2[_qp] -= _gamma2[_qp] * delta_gamma * _backstress2[_qp];
+  // Same as Chaboche - two-component backstress evolution using Euler implicit time integration
+  _backstress1[_qp] = _backstress1_old[_qp] + (2.0/3.0) * _C1[_qp] * delta_gamma * n;
+  _backstress1[_qp] /= (1.0 + _gamma1[_qp] * delta_gamma);
+  
+  _backstress2[_qp] = _backstress2_old[_qp] + (2.0/3.0) * _C2[_qp] * delta_gamma * n;
+  _backstress2[_qp] /= (1.0 + _gamma2[_qp] * delta_gamma);
 }
 
 void
