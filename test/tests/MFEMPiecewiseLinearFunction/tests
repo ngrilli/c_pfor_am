@@ -1,0 +1,12 @@
+[Tests]
+  [piecewise_linear_diffusivity]
+    type = CSVDiff
+    input = diffusion.i
+    csvdiff = 'OutputData/diffusion_line_sample_0001.csv'
+    capabilities = 'mfem'
+    compute_devices = 'cpu'
+    recover = false
+    no_additional_cli_args = True
+    cli_args = "-i diffusion.i"
+  []
+[]

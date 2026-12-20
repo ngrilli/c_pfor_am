@@ -38,7 +38,7 @@ private:
 };
 }
 
-registerMooseObject("MooseApp", MFEMPiecewiseLinearFunction);
+registerMooseObject("c_pfor_amApp", MFEMPiecewiseLinearFunction);
 
 InputParameters
 MFEMPiecewiseLinearFunction::validParams()
@@ -51,10 +51,7 @@ MFEMPiecewiseLinearFunction::validParams()
       "variable", "The scalar MFEM coefficient whose value is used as the abscissa.");
   params.addRequiredParam<std::vector<Real>>("x", "The abscissa values");
   params.addRequiredParam<std::vector<Real>>("y", "The ordinate values");
-  params.addParam<bool>(
-      "extrapolation",
-      false,
-      "Use linear extrapolation to evaluate points outside the given data set domain.");
+  params.addParam<bool>("extrapolation",false,"Use linear extrapolation to evaluate points outside the given data set domain.");
   return params;
 }
 
@@ -76,15 +73,13 @@ MFEMPiecewiseLinearFunction::MFEMPiecewiseLinearFunction(const InputParameters &
     mooseError("In MFEMPiecewiseLinearFunction ", name(), ": ", e.what());
   }
 
-  _mfem_problem.getCoefficients().declareScalar<MFEMPiecewiseLinearCoefficient>(
-      name(), _source_coefficient, _linear_interp);
+  _mfem_problem.getCoefficients().declareScalar<MFEMPiecewiseLinearCoefficient>(name(),_source_coefficient,_linear_interp);
 }
 
 void
 MFEMPiecewiseLinearFunction::initialSetup()
 {
-  _source_coefficient = &_mfem_problem.getCoefficients().getScalarCoefficient(
-      getParam<MFEMScalarCoefficientName>("variable"));
+  _source_coefficient = &_mfem_problem.getCoefficients().getScalarCoefficient(getParam<MFEMScalarCoefficientName>("variable"));
 }
 
 #endif
