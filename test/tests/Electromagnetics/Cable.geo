@@ -127,5 +127,5 @@ Physical Surface("air_outlet") = {359};
 Physical Surface("air_external") = {306,310,314,318};
 
 // Physical groups for side surfaces (extruded sides)
-Physical Surface("copper_support_sides") = {220,224,228,232,236,240,244,260,264};
+Physical Surface("copper_support_sides") = {220,224,228,232,236,240,244,286,260,264};
 Physical Surface("hts_tape_sides") = {248,252,256,286};
