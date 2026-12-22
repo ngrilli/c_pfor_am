@@ -29,20 +29,21 @@
     type = MFEMScalarFESpace
     fec_type = H1
     fec_order = FIRST
+    submesh = conductor_submesh
   [../]
   # L2FESpace for joule heating AuxVariable (received from J_field_app on full mesh)
   [./L2FESpace]
     type = MFEMScalarFESpace
     fec_type = L2
     fec_order = CONSTANT
-  [../]
-  # L2FESpace on submesh for joule heating (restricted to conductor blocks)
-  [./L2FESpace_submesh]
-    type = MFEMScalarFESpace
-    fec_type = L2
-    fec_order = CONSTANT
     submesh = conductor_submesh
   [../]
+  # L2FESpace on full mesh for joule heating (restricted to conductor blocks)
+  #[./L2FESpace_full]
+  #  type = MFEMScalarFESpace
+  #  fec_type = L2
+  #  fec_order = CONSTANT
+  #[../]
 []
 
 [Variables]
@@ -66,10 +67,6 @@
   [./joule_heating]
     type = MFEMVariable
     fespace = L2FESpace
-  [../]
-  [./joule_heating_submesh]
-    type = MFEMVariable
-    fespace = L2FESpace_submesh
   [../]
   [./thermal_conductivity_out]
     type = MFEMVariable
@@ -173,12 +170,12 @@
     prop_values = 'thermal_conductivity_copper'
     block = 'copper_support'
   [../]
-  [./thermal_conductivity_air_mat]
-    type = MFEMGenericFunctorMaterial
-    prop_names = 'thermal_conductivity'
-    prop_values = 'thermal_conductivity_air'
-    block = 'air'
-  [../]
+  #[./thermal_conductivity_air_mat]
+  #  type = MFEMGenericFunctorMaterial
+  #  prop_names = 'thermal_conductivity'
+  #  prop_values = 'thermal_conductivity_air'
+  #  block = 'air'
+  #[../]
 
   # rho*Cp materials for time derivative
   [./rhoCp_hts_tape_mat]
@@ -193,12 +190,12 @@
     prop_values = 'rhoCp_copper'
     block = 'copper_support'
   [../]
-  [./rhoCp_air_mat]
-    type = MFEMGenericFunctorMaterial
-    prop_names = 'rhoCp'
-    prop_values = 'rhoCp_air'
-    block = 'air'
-  [../]
+  #[./rhoCp_air_mat]
+  #  type = MFEMGenericFunctorMaterial
+  #  prop_names = 'rhoCp'
+  #  prop_values = 'rhoCp_air'
+  #  block = 'air'
+  #[../]
 []
 
 [Kernels]
@@ -220,7 +217,7 @@
   [./joule_source]
     type = MFEMDomainLFKernel
     variable = temperature
-    coefficient = joule_heating_submesh
+    coefficient = joule_heating
     block = 'copper_support hts_tape'
   [../]
 []
@@ -230,7 +227,7 @@
   [./outer_convection]
     type = MFEMConvectiveHeatFluxBC
     variable = temperature
-    boundary = 'air_external'
+    boundary = 'copper_support_sides'
     T_infinity = 293.15
     heat_transfer_coefficient = 10.0
   [../]
@@ -255,15 +252,15 @@
 []
 
 # Transfers within thermal_app: full mesh -> submesh for joule_heating (submesh-restricted variable)
-[Transfers]
-  # Transfer joule_heating from full mesh to submesh
-  [./joule_to_submesh]
-    type = MFEMSubMeshTransfer
-    from_variable = joule_heating
-    to_variable = joule_heating_submesh
-    execute_on = 'TIMESTEP_END'
-  [../]
-[]
+#[Transfers]
+#  # Transfer joule_heating from full mesh to submesh
+#  [./joule_to_submesh]
+#    type = MFEMSubMeshTransfer
+#    from_variable = joule_heating
+#    to_variable = joule_heating_submesh
+#    execute_on = 'TIMESTEP_END'
+#  [../]
+#[]
 
 [Solvers]
   [./boomeramg]

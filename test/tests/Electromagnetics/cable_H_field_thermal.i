@@ -52,25 +52,6 @@ k = 0.6288
     fec_type = L2
     fec_order = CONSTANT
   [../]
-  # Submesh FESpaces for variables restricted to conductor submesh
-  [./HCurlFESpace_submesh]
-    type = MFEMVectorFESpace
-    fec_type = ND
-    fec_order = FIRST
-    submesh = conductor_submesh
-  [../]
-  [./HDivFESpace_submesh]
-    type = MFEMVectorFESpace
-    fec_type = RT
-    fec_order = FIRST
-    submesh = conductor_submesh
-  [../]
-  [./L2FESpace_submesh]
-    type = MFEMScalarFESpace
-    fec_type = L2
-    fec_order = CONSTANT
-    submesh = conductor_submesh
-  [../]
 []
 
 [Variables]
@@ -87,10 +68,6 @@ k = 0.6288
     type = MFEMVariable
     fespace = HDivFESpace
   [../]
-  [./J_submesh]
-    type = MFEMVariable
-    fespace = HDivFESpace_submesh
-  [../]
   [./H_x]
     type = MFEMVariable
     fespace = H1FESpace
@@ -106,22 +83,6 @@ k = 0.6288
   [./resistivity_out]
     type = MFEMVariable
     fespace = L2FESpace
-  [../]
-  [./resistivity_submesh]
-    type = MFEMVariable
-    fespace = L2FESpace_submesh
-  [../]
-  [./joule_heating]
-    type = MFEMVariable
-    fespace = L2FESpace
-  [../]
-  [./joule_heating_submesh]
-    type = MFEMVariable
-    fespace = L2FESpace_submesh
-  [../]
-  [./temperature]
-    type = MFEMVariable
-    fespace = H1FESpace
   [../]
 []
 
@@ -290,14 +251,6 @@ k = 0.6288
     execute_on = 'TIMESTEP_END'
   [../]
 
-  # Transfer J from full mesh to submesh within H_field_app (for submesh-restricted variable)
-  [./J_to_submesh]
-    type = MFEMSubMeshTransfer
-    from_variable = J
-    to_variable = J_submesh
-    execute_on = 'TIMESTEP_END'
-  [../]
-
   # Transfer H from H_field_app to J_field_app (for curl H in Ampere law)
   # H is sent from full mesh (H_field_app) to full mesh (J_field_app: H_full),
   # then J_field_app uses MFEMSubMeshTransfer to move H_full -> H (submesh)
@@ -309,20 +262,11 @@ k = 0.6288
     execute_on = 'TIMESTEP_END'
   [../]
 
-  # Transfer resistivity from H_field_app to J_field_app (for joule heating calculation)
-  # Resistivity is computed on full mesh in H_field_app, but needed on submesh in J_field_app
-  # Transfer resistivity_out (full mesh) -> resistivity_submesh (submesh) within H_field_app
-  [./resistivity_to_submesh]
-    type = MFEMSubMeshTransfer
-    from_variable = resistivity_out
-    to_variable = resistivity_submesh
-    execute_on = 'TIMESTEP_END'
-  [../]
-  # Send resistivity_submesh to J_field_app (which receives on its full mesh as resistivity_full),
+  # Send resistivity_out to J_field_app (which receives on its full mesh as resistivity_full),
   # then J_field_app uses MFEMSubMeshTransfer to move resistivity_full -> resistivity (submesh)
   [./resistivity_to_J_app]
     type = MultiAppMFEMShapeEvaluationTransfer
-    source_variables = 'resistivity_submesh'
+    source_variables = 'resistivity_out'
     variables = 'resistivity_full'
     to_multi_app = J_field_app
     execute_on = 'TIMESTEP_END'
@@ -332,29 +276,13 @@ k = 0.6288
   # J_field_app has joule_heating on submesh, thermal_app receives on full mesh
   # thermal_app will use MFEMSubMeshTransfer internally to move to its submesh
   [./joule_to_thermal_app]
-    type = MultiAppMFEMShapeEvaluationTransfer
+    type = MultiAppMFEMShapeEvaluationTransfer # MFEMSubMeshTransfer
     source_variables = 'joule_heating'
     variables = 'joule_heating'
+    #from_variable = joule_heating
+    #to_variable = joule_heating
     from_multi_app = J_field_app
     to_multi_app = thermal_app
-    execute_on = 'TIMESTEP_END'
-  [../]
-
-  # Transfer joule_heating from full mesh to submesh within H_field_app
-  # (for output/visualization on submesh)
-  [./joule_to_submesh]
-    type = MFEMSubMeshTransfer
-    from_variable = joule_heating
-    to_variable = joule_heating_submesh
-    execute_on = 'TIMESTEP_END'
-  [../]
-
-  # Transfer temperature from thermal_app to H_field_app
-  [./temperature_to_H_app]
-    type = MultiAppMFEMShapeEvaluationTransfer
-    source_variables = 'temperature'
-    variables = 'temperature'
-    from_multi_app = thermal_app
     execute_on = 'TIMESTEP_END'
   [../]
 []
