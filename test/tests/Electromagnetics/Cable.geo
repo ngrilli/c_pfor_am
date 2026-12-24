@@ -1,6 +1,6 @@
 // Approximate element size
 lc = 0.0001;
-zmax = 0.01;  // Extrusion length
+zmax = 0.2;  // Extrusion length
 
 Mesh.RecombinationAlgorithm = 1;
 Mesh.RecombineAll = 1;
@@ -103,9 +103,9 @@ Transfinite Surface {202}; // too many corners cannot transfinite 201 and 203
 Recombine Surface {201, 202, 203};
 
 // Extrusion along z-axis
-Extrude {0, 0, zmax} { Surface{201}; Layers{10}; Recombine; }
-Extrude {0, 0, zmax} { Surface{202}; Layers{10}; Recombine; }
-Extrude {0, 0, zmax} { Surface{203}; Layers{10}; Recombine; }
+Extrude {0, 0, zmax} { Surface{201}; Layers{30}; Recombine; }
+Extrude {0, 0, zmax} { Surface{202}; Layers{30}; Recombine; }
+Extrude {0, 0, zmax} { Surface{203}; Layers{30}; Recombine; }
 
 // Physical groups for volumes
 Physical Volume("copper_support") = {1};
