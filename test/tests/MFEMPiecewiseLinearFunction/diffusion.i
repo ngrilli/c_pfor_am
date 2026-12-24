@@ -128,7 +128,7 @@
 [VectorPostprocessors]
   [line_sample]
     type = MFEMVariableLineValueSampler
-    variables = 'concentration'
+    variable = concentration
     start_point = '0.5 0.5 0.0'
     end_point = '0.5 0.5 1.0'
     num_points = 101
