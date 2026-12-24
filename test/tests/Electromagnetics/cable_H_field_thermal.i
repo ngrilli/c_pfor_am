@@ -1,7 +1,7 @@
 # H-field main app for Cable geometry with submesh J and thermal
 # Solves for magnetic field H on full domain using MFEMHypreAMS preconditioner (suitable for H(curl) problems)
 # Calls J_field_app via MultiApp to solve for current density J on submesh (copper_support + hts_tape)
-# Calls thermal_app via MultiApp to solve for temperature on full domain
+# Calls thermal_app via MultiApp to solve for temperature on submesh (copper_support + hts_tape)
 
 pi = 6.2832
 I = 96.0
@@ -62,7 +62,6 @@ k = 0.6288
 []
 
 # J is received from J_field_app via transfer - defined as AuxVariable on full mesh
-# Submesh versions for variables restricted to conductor submesh
 [AuxVariables]
   [./J]
     type = MFEMVariable
@@ -223,7 +222,7 @@ k = 0.6288
 
 # MultiApp definitions
 # J_field_app solves for J on submesh (copper_support + hts_tape)
-# thermal_app solves for temperature on full domain
+# thermal_app solves for temperature on submesh (copper_support + hts_tape)
 [MultiApps]
   [./J_field_app]
     type = TransientMultiApp
@@ -242,7 +241,7 @@ k = 0.6288
 # Transfers between sub-apps
 [Transfers]
   # Transfer J from J_field_app to H_field_app (for resistivity calculation)
-  # J is received on full mesh, then transferred to submesh via MFEMSubMeshTransfer
+  # J is received on full mesh
   [./J_to_H_app]
     type = MultiAppMFEMShapeEvaluationTransfer
     source_variables = 'J'
@@ -273,10 +272,9 @@ k = 0.6288
   [../]
 
   # Transfer joule_heating from J_field_app to thermal_app
-  # J_field_app has joule_heating on submesh, thermal_app receives on full mesh
-  # thermal_app will use MFEMSubMeshTransfer internally to move to its submesh
+  # J_field_app has joule_heating on submesh, thermal_app receives on submesh
   [./joule_to_thermal_app]
-    type = MultiAppMFEMShapeEvaluationTransfer # MFEMSubMeshTransfer
+    type = MultiAppMFEMShapeEvaluationTransfer
     source_variables = 'joule_heating'
     variables = 'joule_heating'
     #from_variable = joule_heating
@@ -323,13 +321,5 @@ k = 0.6288
     file_base = OutputData/cable_H_field_thermal
     vtk_format = ASCII
     time_step_interval = 40
-  [../]
-  # Output submesh variables (J_submesh, resistivity_submesh, joule_heating_submesh)
-  [./out_submesh]
-    type = MFEMParaViewDataCollection
-    file_base = OutputData/cable_H_field_thermal_submesh
-    vtk_format = ASCII
-    time_step_interval = 40
-    submesh = conductor_submesh
   [../]
 []

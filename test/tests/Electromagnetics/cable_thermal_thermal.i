@@ -38,12 +38,6 @@
     fec_order = CONSTANT
     submesh = conductor_submesh
   [../]
-  # L2FESpace on full mesh for joule heating (restricted to conductor blocks)
-  #[./L2FESpace_full]
-  #  type = MFEMScalarFESpace
-  #  fec_type = L2
-  #  fec_order = CONSTANT
-  #[../]
 []
 
 [Variables]
