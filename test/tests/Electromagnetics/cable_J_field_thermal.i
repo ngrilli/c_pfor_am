@@ -1,7 +1,8 @@
 # J-field sub-app for Cable geometry with thermal coupling
 # Solves for current density J on submesh (copper_support + hts_tape blocks) using MFEMHypreADS preconditioner (suitable for H(div) problems)
-# H field is received from H_field_app via MultiApp transfer
-# Resistivity is received from H_field_app via MultiApp transfer
+# H is received from H_field_app via transfer on full mesh, then transferred to submesh
+# Resistivity is received from H_field_app via transfer on full mesh, then transferred to submesh
+# Joule heating computed locally on submesh
 # Joule heating computed as AuxVariable and transferred to thermal_app
 
 I = 96.0
@@ -75,9 +76,6 @@ hts_tape_surface = 0.0001824 # 12 mm * 15.2 mm
   [../]
 []
 
-# H is received from H_field_app via transfer on full mesh, then transferred to submesh
-# Resistivity is received from H_field_app via transfer on full mesh, then transferred to submesh
-# Joule heating computed locally on submesh
 [AuxVariables]
   [./H_full]
     type = MFEMVariable
@@ -154,8 +152,8 @@ hts_tape_surface = 0.0001824 # 12 mm * 15.2 mm
 
 [Kernels]
   # Ampere law: curl H test - J test = 0
-  # MFEMVectorFECurlKernel: trial=H (HCurl), test=HDiv (curl H in HDiv tested with HDiv test function)
-  # MFEMVectorFEMassKernel: trial=J (HDiv), test=HDiv
+  # MFEMVectorFECurlKernel: trial=H (HCurl), test=J (HDiv) (curl H in HDiv tested with HDiv test function)
+  # MFEMVectorFEMassKernel: trial=J (HDiv), test=J (HDiv)
   [./curlH]
     type = MFEMVectorFECurlKernel
     trial_variable = H
