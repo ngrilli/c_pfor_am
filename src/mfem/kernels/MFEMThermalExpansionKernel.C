@@ -81,7 +81,7 @@ private:
 };
 } // namespace
 
-registerMooseObject("MooseApp", MFEMThermalExpansionKernel);
+registerMooseObject("c_pfor_amApp", MFEMThermalExpansionKernel);
 
 InputParameters
 MFEMThermalExpansionKernel::validParams()

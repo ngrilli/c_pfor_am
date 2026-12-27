@@ -1,0 +1,14 @@
+[Tests]
+  [thermal_expansion]
+    type = CheckFiles
+    input = thermal_expansion.i
+    no_additional_cli_args = True
+    cli_args = "-i thermal_expansion.i"
+    capabilities = 'mfem'
+    compute_devices = 'cpu cuda'
+    recover = false
+    check_files = 'OutputData/ParaViewDataCollection/Run0/Run0.pvd '
+                  'OutputData/ParaViewDataCollection/Run0/Cycle000010/data.pvtu '
+                  'OutputData/ParaViewDataCollection/Run0/Cycle000010/proc000000.vtu'
+  []
+[]
