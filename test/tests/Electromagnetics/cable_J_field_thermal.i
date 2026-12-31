@@ -152,7 +152,7 @@ hts_tape_surface = 0.0001824 # 12 mm * 15.2 mm
 
 [Kernels]
   # Ampere law: curl H test - J test = 0
-  # MFEMVectorFECurlKernel: trial=H (HCurl), test=J (HDiv) (curl H in HDiv tested with HDiv test function)
+  # MFEMVectorFECurlKernel: trial=H (HCurl), test=J (HDiv) (curl H in HCurl tested with HDiv test function)
   # MFEMVectorFEMassKernel: trial=J (HDiv), test=J (HDiv)
   [./curlH]
     type = MFEMVectorFECurlKernel
