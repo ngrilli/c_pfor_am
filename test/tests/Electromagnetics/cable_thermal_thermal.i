@@ -1,7 +1,6 @@
 # Thermal sub-app for Cable geometry
-# Solves for temperature on full domain using MFEMHypreBoomerAMG preconditioner
-# Joule heating is received from J_field_app via MultiApp transfer on full mesh,
-# then transferred to submesh via MFEMSubMeshTransfer for use in conductor blocks
+# Solves for temperature on subdomain using MFEMHypreBoomerAMG preconditioner
+# Joule heating is received from J_field_app via MultiApp transfer on submesh,
 # Heat conductivity and specific heat are functions of temperature
 
 [Mesh]
@@ -55,8 +54,7 @@
   []
 []
 
-# Joule heating received from J_field_app via transfer on full mesh,
-# then transferred to submesh for use in conductor blocks
+# Joule heating received from J_field_app via transfer on submesh
 [AuxVariables]
   [./joule_heating]
     type = MFEMVariable
@@ -164,12 +162,6 @@
     prop_values = 'thermal_conductivity_copper'
     block = 'copper_support'
   [../]
-  #[./thermal_conductivity_air_mat]
-  #  type = MFEMGenericFunctorMaterial
-  #  prop_names = 'thermal_conductivity'
-  #  prop_values = 'thermal_conductivity_air'
-  #  block = 'air'
-  #[../]
 
   # rho*Cp materials for time derivative
   [./rhoCp_hts_tape_mat]
@@ -184,12 +176,6 @@
     prop_values = 'rhoCp_copper'
     block = 'copper_support'
   [../]
-  #[./rhoCp_air_mat]
-  #  type = MFEMGenericFunctorMaterial
-  #  prop_names = 'rhoCp'
-  #  prop_values = 'rhoCp_air'
-  #  block = 'air'
-  #[../]
 []
 
 [Kernels]
@@ -212,7 +198,7 @@
     type = MFEMDomainLFKernel
     variable = temperature
     coefficient = joule_heating
-    block = 'copper_support hts_tape'
+    #block = 'copper_support hts_tape'
   [../]
 []
 
@@ -245,17 +231,6 @@
   [../]
 []
 
-# Transfers within thermal_app: full mesh -> submesh for joule_heating (submesh-restricted variable)
-#[Transfers]
-#  # Transfer joule_heating from full mesh to submesh
-#  [./joule_to_submesh]
-#    type = MFEMSubMeshTransfer
-#    from_variable = joule_heating
-#    to_variable = joule_heating_submesh
-#    execute_on = 'TIMESTEP_END'
-#  [../]
-#[]
-
 [Solvers]
   [./boomeramg]
     type = MFEMHypreBoomerAMG
@@ -285,16 +260,9 @@
 []
 
 [Outputs]
-  [./out]
-    type = MFEMParaViewDataCollection
-    file_base = OutputData/cable_thermal_thermal
-    vtk_format = ASCII
-    time_step_interval = 40
-  [../]
-  # Output submesh variables (joule_heating_submesh)
   [./out_submesh]
     type = MFEMParaViewDataCollection
-    file_base = OutputData/cable_thermal_thermal_submesh
+    file_base = OutputData/cable_thermal_thermal
     vtk_format = ASCII
     time_step_interval = 40
     submesh = conductor_submesh
