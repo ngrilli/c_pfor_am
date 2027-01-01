@@ -72,41 +72,40 @@
 
 [Functions]
   # Thermal conductivity as function of temperature (W/m·K)
-  # Example: k(T) = k0 * (1 + alpha_k * (T - T0))
   [./thermal_conductivity_hts_tape]
-    type = MFEMParsedFunction
-    expression = '20.0 * (1.0 + 0.003 * (T - 293.15))'  # HTS tape temperature dependence
-    symbol_names = 'T'
-    symbol_values = 'temperature'
+    type = MFEMPiecewiseLinearFunction
+    variable = temperature
+    x = '4.00 5.00 6.00 7.00 8.00 9.00 10.00 12.00 14.00 16.00 18.00 20.00 22.00 24.00 26.00 28.00 30.00 40.00 60.00 80.00 100.00 120.00 140.00 160.00 180.00 200.00 220.00 240.00 260.00 280.00 300.00'
+    y = '1.57902e+02 1.97299e+02 2.36596e+02 2.756885e+02 3.144325e+02 3.5263e+02 3.90123e+02 4.622365e+02 5.295905e+02 5.908555e+02 6.44554e+02 6.884145e+02 7.205415e+02 7.39714e+02 7.46159e+02 7.412155e+02 7.266495e+02 5.82498e+02 3.39516e+02 2.532855e+02 2.26087e+02 2.157655e+02 2.10835e+02 2.079925e+02 2.064665e+02 2.05599e+02 2.05046e+02 2.045505e+02 2.042105e+02 2.03986e+02 2.03788e+02'
   [../]
   [./thermal_conductivity_copper]
-    type = MFEMParsedFunction
-    expression = '400.0 * (1.0 - 0.001 * (T - 293.15))'  # Copper
-    symbol_names = 'T'
-    symbol_values = 'temperature'
+    type = MFEMPiecewiseLinearFunction
+    variable = temperature
+    x = '4.00 5.00 6.00 7.00 8.00 9.00 10.00 12.00 14.00 16.00 18.00 20.00 22.00 24.00 26.00 28.00 30.00 40.00 60.00 80.00 100.00 120.00 140.00 160.00 180.00 200.00 220.00 240.00 260.00 280.00 300.00'
+    y = '6.2997e+02 7.867e+02 9.423e+02 1.096e+03 1.247e+03 1.394e+03 1.535e+03 1.795e+03 2.02e+03 2.205e+03 2.343e+03 2.427e+03 2.454e+03 2.426e+03 2.355e+03 2.252e+03 2.129e+03 1.472e+03 7.405e+02 5.268e+02 4.614e+02 4.359e+02 4.23e+02 4.156e+02 4.108e+02 4.074e+02 4.048e+02 4.025e+02 4.004e+02 3.986e+02 3.97e+02'
   [../]
-  [./thermal_conductivity_air]
-    type = MFEMParsedFunction
-    expression = '0.0259'  # Air (constant)
-  [../]
+  #[./thermal_conductivity_air]
+  #  type = MFEMParsedFunction
+  #  expression = '0.0259'  # Air (constant)
+  #[../]
 
   # Specific heat as function of temperature (J/kg·K)
   [./specific_heat_hts_tape]
-    type = MFEMParsedFunction
-    expression = '385.0 * (1.0 + 0.0005 * (T - 293.15))'  # Copper-like
-    symbol_names = 'T'
-    symbol_values = 'temperature'
+    type = MFEMPiecewiseLinearFunction
+    variable = temperature
+    x = '4.00 5.00 6.00 7.00 8.00 9.00 10.00 12.00 14.00 16.00 18.00 20.00 22.00 24.00 26.00 28.00 30.00 40.00 60.00 80.00 100.00 120.00 140.00 160.00 180.00 200.00 220.00 240.00 260.00 280.00 300.00'
+    y = '6.52e-01 7.65e-01 8.99e-01 1.055e+00 1.239e+00 1.455e+00 1.708e+00 2.351e+00 3.219e+00 4.364e+00 5.835e+00 7.672e+00 9.909e+00 12.577 15.681 19.238 23.230 48.278 113.183 181.466 238.446 279.035 311.816 328.602 342.038 355.578 365.081 373.347 379.120 384.665 390.164'
   [../]
   [./specific_heat_copper]
-    type = MFEMParsedFunction
-    expression = '385.0 * (1.0 + 0.0005 * (T - 293.15))'  # Copper
-    symbol_names = 'T'
-    symbol_values = 'temperature'
+    type = MFEMPiecewiseLinearFunction
+    variable = temperature
+    x = '4.00 5.00 6.00 7.00 8.00 9.00 10.00 12.00 14.00 16.00 18.00 20.00 22.00 24.00 26.00 28.00 30.00 40.00 60.00 80.00 100.00 120.00 140.00 160.00 180.00 200.00 220.00 240.00 260.00 280.00 300.00'
+    y = '1.116e-01 1.49e-01 2.129e-01 3.077e-01 4.403e-01 6.185e-01 8.506e-01 1.51e+00 2.483e+00 3.828e+00 5.593e+00 7.81e+00 1.05e+01 1.368e+01 1.733e+01 2.146e+01 2.603e+01 5.455e+01 1.258e+02 1.939e+02 2.479e+02 2.869e+02 3.138e+02 3.317e+02 3.433e+02 3.506e+02 3.553e+02 3.583e+02 3.603e+02 3.62e+02 3.636e+02'
   [../]
-  [./specific_heat_air]
-    type = MFEMParsedFunction
-    expression = '1005.0'  # Air
-  [../]
+  #[./specific_heat_air]
+  #  type = MFEMParsedFunction
+  #  expression = '1005.0'  # Air
+  #[../]
 
   # Density (kg/m^3) - constant for each material
   [./density_hts_tape]
@@ -114,13 +113,15 @@
     expression = '6500.0'
   [../]
   [./density_copper]
-    type = MFEMParsedFunction
-    expression = '8960.0'
+    type = MFEMPiecewiseLinearFunction
+    variable = temperature
+    x = '4.00 5.00 6.00 7.00 8.00 9.00 10.00 12.00 14.00 16.00 18.00 20.00 22.00 24.00 26.00 28.00 30.00 40.00 60.00 80.00 100.00 120.00 140.00 160.00 180.00 200.00 220.00 240.00 260.00 280.00 300.00'
+    y = '9.0295e+03 9.0295e+03 9.0295e+03 9.0295e+03 9.0295e+03 9.0295e+03 9.0294e+03 9.0294e+03 9.0293e+03 9.0292e+03 9.0291e+03 9.029e+03 9.0289e+03 9.0288e+03 9.0286e+03 9.0285e+03 9.0283e+03 9.0273e+03 9.0244e+03 9.0204e+03 9.0156e+03 9.0099e+03 9.0035e+03 8.9964e+03 8.9888e+03 8.9807e+03 8.9723e+03 8.9636e+03 8.9547e+03 8.9458e+03 8.9369e+03'
   [../]
-  [./density_air]
-    type = MFEMParsedFunction
-    expression = '1.225'
-  [../]
+  #[./density_air]
+  #  type = MFEMParsedFunction
+  #  expression = '1.225'
+  #[../]
 
   # Combined rho*Cp for time derivative
   [./rhoCp_hts_tape]
@@ -135,16 +136,16 @@
     symbol_names = 'density_copper specific_heat_copper'
     symbol_values = 'density_copper specific_heat_copper'
   [../]
-  [./rhoCp_air]
-    type = MFEMParsedFunction
-    expression = 'density_air * specific_heat_air'
-    symbol_names = 'density_air specific_heat_air'
-    symbol_values = 'density_air specific_heat_air'
-  [../]
+  #[./rhoCp_air]
+  #  type = MFEMParsedFunction
+  #  expression = 'density_air * specific_heat_air'
+  #  symbol_names = 'density_air specific_heat_air'
+  #  symbol_values = 'density_air specific_heat_air'
+  #[../]
 
   [./initial_temperature]
     type = ParsedFunction
-    expression = '293.0'
+    expression = '20.0'
   [../]
 []
 
@@ -204,14 +205,13 @@
 
 [BCs]
   # Convective cooling on outer boundary
-  [./outer_convection]
-    type = MFEMConvectiveHeatFluxBC
-    variable = temperature
-    boundary = 'copper_support_sides'
-    T_infinity = 293.15
-    heat_transfer_coefficient = 10.0
-  [../]
-
+  #[./outer_convection]
+  #  type = MFEMConvectiveHeatFluxBC
+  #  variable = temperature
+  #  boundary = 'copper_support_sides'
+  #  T_infinity = 293.15
+  #  heat_transfer_coefficient = 10.0
+  #[../]
   # Symmetry/adiabatic on other external boundaries (implicit natural BC)
 []
 
